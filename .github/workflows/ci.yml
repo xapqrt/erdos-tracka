@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover-community/lean-action@v1
+        with:
+          use-mathlib-cache: auto
+          build: true
+          test: false
+          lint: false
+
+      - name: No-sorry gate
+        run: |
+          if grep -rnE "sorry|native_decide|axiom " --include="*.lean" ErdosTrackA ErdosTrackA.lean; then
+            echo "::error::sorry, native_decide or a custom axiom found in the sources"
+            exit 1
+          fi
