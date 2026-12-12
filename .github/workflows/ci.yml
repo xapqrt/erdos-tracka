@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover-community/lean-action@v1
+      - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: auto
           build: true
